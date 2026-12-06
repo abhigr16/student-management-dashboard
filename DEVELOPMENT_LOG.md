@@ -11,7 +11,7 @@ Newest entries go at the top.
 
 ---
 
-## 2026-12-06: Project setup
+## 2026-12-06 to 2026-12-07: Project setup and GitHub
 
 ### Completed
 
@@ -19,7 +19,8 @@ Newest entries go at the top.
 - Created the Next.js project with `create-next-app`
 - Ran the dev server and confirmed the starter page loads at `localhost:3000`
 - Created the Git repository and made the first commit (`b1c40b0`)
-- Rewrote `README.md` for this project and added `LEARNING.md` and this log
+- Rewrote `README.md` for this project and added `LEARNING.md` and this log (`2de0ed6`)
+- Created a public GitHub repo and pushed `main`: https://github.com/abhigr16/student-management-dashboard
 
 ### Installed versions
 
@@ -52,6 +53,8 @@ Newest entries go at the top.
 | React Compiler not enabled | Learn manual optimisation first, before automating it |
 | `--disable-git`, then a manual `git init -b main` | To practise Git setup by hand; `main` matches GitHub's default |
 | `CLAUDE.md` is git-ignored | It holds personal information and the repo will be public |
+| Public GitHub repo, remote named `origin` | Portfolio visibility and an off-laptop backup; `origin` is the usual name |
+| Kept the existing personal commit email | It's linked to the GitHub account, so commits show on the profile |
 
 ### Problems and solutions
 
@@ -63,7 +66,6 @@ Newest entries go at the top.
 
 - The starter page (`page.tsx`) still has template content and a typo in the heading ("managment"). It will be replaced when we build the first real page.
 - The default `metadata` in `layout.tsx` still says "Create Next App"
-- No GitHub remote yet
 
 ### Next tasks
 

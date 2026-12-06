@@ -22,8 +22,13 @@ What I've learned while building the Student Management Dashboard.
 | Server rendering and hydration | Introduced | Opening localhost:3000 |
 | Fast Refresh (hot reload) | Introduced | Edited the heading in `page.tsx` |
 | Tailwind v4 is configured in CSS (no `tailwind.config.js`) | Introduced | Folder structure walkthrough |
-| Git: `init`, `status`, `add`, `commit`, `log` | Introduced | First commit |
+| Git: `status`, `add`, `commit` | Practised | First and second commits |
+| Git: `init`, `log` | Introduced | First commit |
 | `.gitignore` and `git check-ignore` | Introduced | Keeping `CLAUDE.md` out of the repo |
+| Git identity (commit signature) vs GitHub login | Introduced | "Which Git profile is this?" |
+| Git config levels: system, global, local | Introduced | "Which Git profile is this?" |
+| The `.git` folder: where history is stored | Introduced | "Where do the files go?" |
+| `git remote add origin`, `git push -u origin main` | Introduced | Connecting to GitHub |
 | Reading an error message to find the root cause | Introduced | `create-next-app` folder conflict |
 
 ---
@@ -74,8 +79,16 @@ working folder ──git add──→ staging area ──git commit──→ his
 | `git commit -m "..."` | Saves a snapshot with a message |
 | `git log --oneline` | Lists commits, one per line |
 | `git check-ignore -v <file>` | Shows which `.gitignore` rule ignores a file |
+| `git remote add origin <url>` | Saves the GitHub URL under the name `origin` |
+| `git push -u origin main` | Uploads `main` to GitHub and remembers the link (after this, just `git push`) |
 
 Good commit messages say what changed, in the imperative: "Add student list", not "added stuff".
+
+**Identity vs login:** `user.name` and `user.email` are only a signature stamped on commits. Logging in to GitHub (to push) is separate. My identity is set in the **global** config (`~/.gitconfig`), so it applies to every repo on this laptop. A **local** setting in `.git/config` would override it for one repo.
+
+**Where history lives:** in the hidden `.git` folder. Deleting it deletes all history. `git commit` saves on the laptop only; `git push` copies the commits to GitHub.
+
+**The daily loop:** `git status` → `git add .` → `git commit -m "..."` → `git push`
 
 ### Debugging lesson: read the error first
 
