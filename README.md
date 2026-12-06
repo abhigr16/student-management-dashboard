@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Student Management Dashboard
 
-## Getting Started
+A full-stack web application for managing students, courses, assignments and academic progress, built with Next.js, TypeScript, Tailwind CSS and PostgreSQL.
 
-First, run the development server:
+> **Status:** Early development. The project has been set up and features are being built one at a time. See [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) for progress.
+
+## Features
+
+| Feature | Description | Status |
+|---|---|---|
+| Dashboard | Totals for students and courses, active students, recent activity, academic statistics | Planned |
+| Student management | Add, view, edit and delete students; search, filter and paginate | Planned |
+| Course management | Create and edit courses, view enrolled students | Planned |
+| Assignment management | Create assignments for courses, track submissions and completion | Planned |
+| Student progress | Track performance and show progress statistics per student | Planned |
+| Authentication | Login and registration, admin and student roles, protected pages | Planned |
+
+## Tech stack
+
+- **Frontend:** [Next.js](https://nextjs.org) (App Router), [React](https://react.dev), [TypeScript](https://www.typescriptlang.org), [Tailwind CSS](https://tailwindcss.com)
+- **Backend:** Next.js Route Handlers (REST API)
+- **Database:** PostgreSQL
+- **Deployment:** Vercel
+
+## Getting started
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org) 20.9 or newer
+- npm (installed with Node.js)
+
+### Installation
+
+```bash
+git clone <repository-url>
+cd <project-folder>
+npm install
+```
+
+### Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser. The page updates automatically when you save a file.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | What it does |
+|---|---|
+| `npm run dev` | Starts the development server with hot reload |
+| `npm run build` | Creates an optimised production build |
+| `npm run start` | Runs the production build |
+| `npm run lint` | Checks the code with ESLint |
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/app/       Pages, layouts and (later) API routes, using the App Router
+public/        Static files served as-is (images, icons)
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Documentation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md): completed work, decisions, problems and next tasks
+- [LEARNING.md](LEARNING.md): concepts covered while building this project
