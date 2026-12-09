@@ -1,8 +1,7 @@
-export default function ProgressPage(){
-    return(
-        <div>
-            <h1 className="text-2xl font-semibold"> Progress</h1>
-            <p className="mt-1 text-zinc-500">Track academic performance</p>
-        </div>
+import { PageTitle } from "@/components/PageTitle";
+
+export default function ProgressPage() {
+    return (
+        <PageTitle title="Progress" description="Track academic performance" />
     );
 }

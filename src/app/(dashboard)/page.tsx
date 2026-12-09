@@ -1,5 +1,6 @@
+import { PageTitle } from "@/components/PageTitle";
 export default function DashboardPage() {
   return (
-    <h1 className="text-2xl font-semibold">Dashboard</h1>
-    );
+    <PageTitle title="Dashboard" description="Overview of your institution" />
+  );
 }
