@@ -6,14 +6,14 @@ A full-stack web application for managing students, courses, assignments and aca
 
 ## Features
 
-| Feature | Description | Status |
-|---|---|---|
-| Dashboard | Totals for students and courses, active students, recent activity, academic statistics | Planned |
-| Student management | Add, view, edit and delete students; search, filter and paginate | Planned |
-| Course management | Create and edit courses, view enrolled students | Planned |
-| Assignment management | Create assignments for courses, track submissions and completion | Planned |
-| Student progress | Track performance and show progress statistics per student | Planned |
-| Authentication | Login and registration, admin and student roles, protected pages | Planned |
+| Feature               | Description                                                                            | Status  |
+| --------------------- | -------------------------------------------------------------------------------------- | ------- |
+| Dashboard             | Totals for students and courses, active students, recent activity, academic statistics | Planned |
+| Student management    | Add, view, edit and delete students; search, filter and paginate                       | Planned |
+| Course management     | Create and edit courses, view enrolled students                                        | Planned |
+| Assignment management | Create assignments for courses, track submissions and completion                       | Planned |
+| Student progress      | Track performance and show progress statistics per student                             | Planned |
+| Authentication        | Login and registration, admin and student roles, protected pages                       | Planned |
 
 ## Tech stack
 
@@ -47,12 +47,12 @@ Open [http://localhost:3000](http://localhost:3000) in your browser. The page up
 
 ## Available scripts
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | Starts the development server with hot reload |
-| `npm run build` | Creates an optimised production build |
-| `npm run start` | Runs the production build |
-| `npm run lint` | Checks the code with ESLint |
+| Command         | What it does                                  |
+| --------------- | --------------------------------------------- |
+| `npm run dev`   | Starts the development server with hot reload |
+| `npm run build` | Creates an optimised production build         |
+| `npm run start` | Runs the production build                     |
+| `npm run lint`  | Checks the code with ESLint                   |
 
 ## Project structure
 

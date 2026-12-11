@@ -24,13 +24,13 @@ Newest entries go at the top.
 
 ### Installed versions
 
-| Package | Version |
-|---|---|
-| next | 16.5.0 |
-| react / react-dom | 19.3.1 |
-| tailwindcss | 4.3.3 |
-| typescript | 5.x |
-| eslint | 10.x |
+| Package           | Version |
+| ----------------- | ------- |
+| next              | 16.5.0  |
+| react / react-dom | 19.3.1  |
+| tailwindcss       | 4.3.3   |
+| typescript        | 5.x     |
+| eslint            | 10.x    |
 
 ### Files created or modified
 
@@ -42,24 +42,24 @@ Newest entries go at the top.
 
 ### Decisions
 
-| Decision | Why |
-|---|---|
-| Next.js App Router | Folder-based routing, and frontend and backend (Route Handlers) live in one project |
-| TypeScript | Catches type mistakes before the code runs; expected in most React and Next.js jobs |
-| Tailwind CSS v4 | Fast styling with utility classes; configured in `globals.css`, with no config file |
-| `src/` directory | Keeps app code separate from config files in the root |
-| `@/*` import alias | `@/components/X` instead of long `../../` paths |
-| npm | Comes with Node.js, so there's nothing extra to install |
-| React Compiler not enabled | Learn manual optimisation first, before automating it |
-| `--disable-git`, then a manual `git init -b main` | To practise Git setup by hand; `main` matches GitHub's default |
-| `CLAUDE.md` is git-ignored | It holds personal information and the repo will be public |
-| Public GitHub repo, remote named `origin` | Portfolio visibility and an off-laptop backup; `origin` is the usual name |
-| Kept the existing personal commit email | It's linked to the GitHub account, so commits show on the profile |
+| Decision                                          | Why                                                                                 |
+| ------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Next.js App Router                                | Folder-based routing, and frontend and backend (Route Handlers) live in one project |
+| TypeScript                                        | Catches type mistakes before the code runs; expected in most React and Next.js jobs |
+| Tailwind CSS v4                                   | Fast styling with utility classes; configured in `globals.css`, with no config file |
+| `src/` directory                                  | Keeps app code separate from config files in the root                               |
+| `@/*` import alias                                | `@/components/X` instead of long `../../` paths                                     |
+| npm                                               | Comes with Node.js, so there's nothing extra to install                             |
+| React Compiler not enabled                        | Learn manual optimisation first, before automating it                               |
+| `--disable-git`, then a manual `git init -b main` | To practise Git setup by hand; `main` matches GitHub's default                      |
+| `CLAUDE.md` is git-ignored                        | It holds personal information and the repo will be public                           |
+| Public GitHub repo, remote named `origin`         | Portfolio visibility and an off-laptop backup; `origin` is the usual name           |
+| Kept the existing personal commit email           | It's linked to the GitHub account, so commits show on the profile                   |
 
 ### Problems and solutions
 
-| Problem | Cause | Solution |
-|---|---|---|
+| Problem                                     | Cause                                                                       | Solution                                                      |
+| ------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------- |
 | `create-next-app` didn't create the project | The folder contained `CLAUDE.md`, and the tool only runs in an empty folder | Moved `CLAUDE.md` to the Desktop, ran the tool, moved it back |
 
 ### Pending

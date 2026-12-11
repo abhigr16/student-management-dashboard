@@ -12,24 +12,24 @@ What I've learned while building the Student Management Dashboard.
 
 ## Progress tracker
 
-| Topic | Level | Where it came up |
-|---|---|---|
-| What Next.js, React, TypeScript and Tailwind each do | Introduced | Project setup |
-| App Router: folders become URLs | Introduced | Project setup |
-| `layout.tsx` wraps `page.tsx` through `children` | Introduced | Folder structure walkthrough |
-| `package.json` scripts, dependencies vs devDependencies | Introduced | Folder structure walkthrough |
-| Request flow: browser → server → HTML response | Introduced | Opening localhost:3000 |
-| Server rendering and hydration | Introduced | Opening localhost:3000 |
-| Fast Refresh (hot reload) | Introduced | Edited the heading in `page.tsx` |
-| Tailwind v4 is configured in CSS (no `tailwind.config.js`) | Introduced | Folder structure walkthrough |
-| Git: `status`, `add`, `commit` | Practised | First and second commits |
-| Git: `init`, `log` | Introduced | First commit |
-| `.gitignore` and `git check-ignore` | Introduced | Keeping `CLAUDE.md` out of the repo |
-| Git identity (commit signature) vs GitHub login | Introduced | "Which Git profile is this?" |
-| Git config levels: system, global, local | Introduced | "Which Git profile is this?" |
-| The `.git` folder: where history is stored | Introduced | "Where do the files go?" |
-| `git remote add origin`, `git push -u origin main` | Introduced | Connecting to GitHub |
-| Reading an error message to find the root cause | Introduced | `create-next-app` folder conflict |
+| Topic                                                      | Level      | Where it came up                    |
+| ---------------------------------------------------------- | ---------- | ----------------------------------- |
+| What Next.js, React, TypeScript and Tailwind each do       | Introduced | Project setup                       |
+| App Router: folders become URLs                            | Introduced | Project setup                       |
+| `layout.tsx` wraps `page.tsx` through `children`           | Introduced | Folder structure walkthrough        |
+| `package.json` scripts, dependencies vs devDependencies    | Introduced | Folder structure walkthrough        |
+| Request flow: browser → server → HTML response             | Introduced | Opening localhost:3000              |
+| Server rendering and hydration                             | Introduced | Opening localhost:3000              |
+| Fast Refresh (hot reload)                                  | Introduced | Edited the heading in `page.tsx`    |
+| Tailwind v4 is configured in CSS (no `tailwind.config.js`) | Introduced | Folder structure walkthrough        |
+| Git: `status`, `add`, `commit`                             | Practised  | First and second commits            |
+| Git: `init`, `log`                                         | Introduced | First commit                        |
+| `.gitignore` and `git check-ignore`                        | Introduced | Keeping `CLAUDE.md` out of the repo |
+| Git identity (commit signature) vs GitHub login            | Introduced | "Which Git profile is this?"        |
+| Git config levels: system, global, local                   | Introduced | "Which Git profile is this?"        |
+| The `.git` folder: where history is stored                 | Introduced | "Where do the files go?"            |
+| `git remote add origin`, `git push -u origin main`         | Introduced | Connecting to GitHub                |
+| Reading an error message to find the root cause            | Introduced | `create-next-app` folder conflict   |
 
 ---
 
@@ -52,7 +52,7 @@ src/app/api/students/route.ts   → /api/students  (backend endpoint, not a page
 
 - Anything in a layout appears on every page under it, such as a sidebar or header.
 - When you move between pages, only `children` changes. The layout stays on screen and keeps its state.
-- The root layout wraps *everything*, including a future login page. Nested layouts will let only the dashboard pages have a sidebar.
+- The root layout wraps _everything_, including a future login page. Nested layouts will let only the dashboard pages have a sidebar.
 
 ### What happens when you open localhost:3000
 
@@ -71,16 +71,16 @@ How to see it yourself: Ctrl+U shows the HTML that came from the server. DevTool
 working folder ──git add──→ staging area ──git commit──→ history
 ```
 
-| Command | What it does |
-|---|---|
-| `git init -b main` | Creates a new repository with its first branch named `main` |
-| `git status` | Shows what has changed (red = not staged, green = staged) |
-| `git add .` | Stages all changes in this folder, except ignored files |
-| `git commit -m "..."` | Saves a snapshot with a message |
-| `git log --oneline` | Lists commits, one per line |
-| `git check-ignore -v <file>` | Shows which `.gitignore` rule ignores a file |
-| `git remote add origin <url>` | Saves the GitHub URL under the name `origin` |
-| `git push -u origin main` | Uploads `main` to GitHub and remembers the link (after this, just `git push`) |
+| Command                       | What it does                                                                  |
+| ----------------------------- | ----------------------------------------------------------------------------- |
+| `git init -b main`            | Creates a new repository with its first branch named `main`                   |
+| `git status`                  | Shows what has changed (red = not staged, green = staged)                     |
+| `git add .`                   | Stages all changes in this folder, except ignored files                       |
+| `git commit -m "..."`         | Saves a snapshot with a message                                               |
+| `git log --oneline`           | Lists commits, one per line                                                   |
+| `git check-ignore -v <file>`  | Shows which `.gitignore` rule ignores a file                                  |
+| `git remote add origin <url>` | Saves the GitHub URL under the name `origin`                                  |
+| `git push -u origin main`     | Uploads `main` to GitHub and remembers the link (after this, just `git push`) |
 
 Good commit messages say what changed, in the imperative: "Add student list", not "added stuff".
 
