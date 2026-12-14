@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageTitle } from "@/components/PageTitle";
 
-export const metadata: Metadata ={
+export const metadata: Metadata = {
   title: "Courses",
 };
 

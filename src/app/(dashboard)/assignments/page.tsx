@@ -5,7 +5,6 @@ export const metadata: Metadata = {
   title: "Assignments",
 };
 
-
 export default function AssignmentsPage() {
   return (
     <PageTitle title="Assignments" description="Create and track assignments" />
