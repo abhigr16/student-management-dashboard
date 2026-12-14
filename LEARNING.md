@@ -12,24 +12,54 @@ What I've learned while building the Student Management Dashboard.
 
 ## Progress tracker
 
-| Topic | Level | Where it came up |
-|---|---|---|
-| What Next.js, React, TypeScript and Tailwind each do | Introduced | Project setup |
-| App Router: folders become URLs | Introduced | Project setup |
-| `layout.tsx` wraps `page.tsx` through `children` | Introduced | Folder structure walkthrough |
-| `package.json` scripts, dependencies vs devDependencies | Introduced | Folder structure walkthrough |
-| Request flow: browser → server → HTML response | Introduced | Opening localhost:3000 |
-| Server rendering and hydration | Introduced | Opening localhost:3000 |
-| Fast Refresh (hot reload) | Introduced | Edited the heading in `page.tsx` |
-| Tailwind v4 is configured in CSS (no `tailwind.config.js`) | Introduced | Folder structure walkthrough |
-| Git: `status`, `add`, `commit` | Practised | First and second commits |
-| Git: `init`, `log` | Introduced | First commit |
-| `.gitignore` and `git check-ignore` | Introduced | Keeping `CLAUDE.md` out of the repo |
-| Git identity (commit signature) vs GitHub login | Introduced | "Which Git profile is this?" |
-| Git config levels: system, global, local | Introduced | "Which Git profile is this?" |
-| The `.git` folder: where history is stored | Introduced | "Where do the files go?" |
-| `git remote add origin`, `git push -u origin main` | Introduced | Connecting to GitHub |
-| Reading an error message to find the root cause | Introduced | `create-next-app` folder conflict |
+### Next.js and React
+
+| Topic                                                     | Level      | Where it came up                                           |
+| --------------------------------------------------------- | ---------- | ---------------------------------------------------------- |
+| What Next.js, React, TypeScript and Tailwind each do      | Introduced | Project setup                                              |
+| App Router: folders become URLs                           | Practised  | Placeholder pages; working out the dashboard link's `href` |
+| Route groups: `(folder)` is left out of the URL           | Introduced | The `(dashboard)` group                                    |
+| Layouts and `children` (nested layouts)                   | Practised  | Dashboard layout; adding the Header column                 |
+| Components and JSX: a component returns one outer element | Practised  | Pages, `PageTitle`, `Sidebar`, `Header`                    |
+| Props, typed with a TypeScript `interface`                | Practised  | `PageTitle`, `NavItem`                                     |
+| Named vs default exports                                  | Introduced | `PageTitle` (named) vs pages (default)                     |
+| Arrays of objects, `.map()` and `key`                     | Practised  | Sidebar links, then `NavLinks`                             |
+| `<Link>` vs `<a>` (client-side navigation)                | Introduced | Network tab experiment                                     |
+| Server vs Client Components, `"use client"`               | Introduced | `NavLinks`, `MobileNav`                                    |
+| Hooks: `usePathname`                                      | Introduced | Active link highlight                                      |
+| Hooks: `useState` (event → setter → re-run → new screen)  | Introduced | Mobile menu                                                |
+| Event handlers: `onClick={() => ...}`                     | Introduced | Mobile menu buttons                                        |
+| Ternary `? :`                                             | Practised  | `className` and `aria-current` in `NavLinks`               |
+| Conditional rendering with `&&`                           | Introduced | Showing the mobile menu                                    |
+| Template strings: `` `text ${value}` ``                   | Introduced | `NavLinks` `className`                                     |
+| Arrow functions: short form vs long form with `return`    | Introduced | `NavLinks` practice exercise                               |
+| Event bubbling                                            | Introduced | Closing the menu when a link is tapped                     |
+| Metadata and title templates                              | Introduced | Page titles                                                |
+| `package.json` scripts, dependencies vs devDependencies   | Introduced | Setup, adding Prettier                                     |
+| Request flow, server rendering and hydration              | Introduced | Opening localhost:3000                                     |
+
+### Styling and accessibility
+
+| Topic                                                                                | Level      | Where it came up                  |
+| ------------------------------------------------------------------------------------ | ---------- | --------------------------------- |
+| Tailwind flexbox: `flex`, `flex-col`, `flex-1`, `items-center`, `justify-*`, `gap-*` | Practised  | Layout, Sidebar, Header           |
+| Responsive design: mobile-first, `md:` means "768px and up"                          | Introduced | Hiding the sidebar on phones      |
+| Tailwind v4 is configured in CSS (no `tailwind.config.js`)                           | Introduced | Folder structure walkthrough      |
+| Accessibility: `aria-current`, `aria-label`, `<nav>` / `<header>` / `<aside>`        | Introduced | `NavLinks`, `MobileNav`, `Header` |
+
+### Tools and workflow
+
+| Topic                                                              | Level      | Where it came up                              |
+| ------------------------------------------------------------------ | ---------- | --------------------------------------------- |
+| ESLint vs TypeScript vs Prettier: what each one checks             | Practised  | Pre-commit checks                             |
+| Pre-commit checklist: test → lint → tsc → format → status → commit | Practised  | Every task in the app shell                   |
+| Git: `status`, `add`, `commit`, `push`                             | Practised  | Every task                                    |
+| Git: committing only what's staged                                 | Introduced | Two commits accidentally became one           |
+| Git branches: `git switch -c`, pushing a branch                    | Introduced | `feature/app-shell`                           |
+| Git: `git mv`, `git rm`                                            | Introduced | Moving the home page, removing starter images |
+| Git: `init`, `log`, `.gitignore`, `remote`, identity vs login      | Introduced | Setup and GitHub                              |
+| Line endings (LF vs CRLF) and `.gitattributes`                     | Introduced | Setting up Prettier on Windows                |
+| Reading an error message to find the root cause                    | Practised  | Several bugs (see below)                      |
 
 ---
 
@@ -37,69 +67,162 @@ What I've learned while building the Student Management Dashboard.
 
 ### Next.js App Router: folders become URLs
 
-Every `page.tsx` inside `src/app/` becomes a page. The folder path is the URL.
+Every `page.tsx` inside `src/app/` becomes a page. To find the URL, take the path and remove `src/app`, any `(group)` folder and `page.tsx`:
 
 ```
-src/app/page.tsx                → /
-src/app/students/page.tsx       → /students
-src/app/students/[id]/page.tsx  → /students/42   ([id] is a dynamic part)
-src/app/api/students/route.ts   → /api/students  (backend endpoint, not a page)
+src/app/(dashboard)/page.tsx           → /            (nothing left = home page)
+src/app/(dashboard)/students/page.tsx  → /students
+src/app/students/[id]/page.tsx         → /students/42 ([id] is a dynamic part)
+src/app/api/students/route.ts          → /api/students (backend endpoint, not a page)
 ```
 
 ### Layouts and `children`
 
-`layout.tsx` is a frame and the page is the picture inside it. Next.js passes the current page into the layout as the `children` prop.
+`layout.tsx` is a frame, and the page is the picture inside it. Next.js passes the current page in as the `children` prop.
 
-- Anything in a layout appears on every page under it, such as a sidebar or header.
-- When you move between pages, only `children` changes. The layout stays on screen and keeps its state.
-- The root layout wraps *everything*, including a future login page. Nested layouts will let only the dashboard pages have a sidebar.
+- Anything in a layout appears on every page under it.
+- When you navigate, only `children` changes. **The layout stays on screen and keeps its state.** This explains two things: why the active-link highlight needs a Client Component, and why the mobile menu stayed open after a link was tapped.
+- The `(dashboard)` group has its own layout, so a future `/login` page outside the group won't get the sidebar.
 
-### What happens when you open localhost:3000
+### Components and props
 
-1. `npm run dev` runs the `dev` script from `package.json`, which runs `next dev`.
-2. `localhost` means "this computer". `3000` is the port, like a door number.
-3. The browser sends a **GET** request for `/`.
-4. Next.js matches `/` to `src/app/page.tsx` and wraps it in `layout.tsx`.
-5. The server renders the components to HTML and sends it back with status **200 OK**.
-6. React loads in the browser and makes the page interactive. This is called **hydration**.
+A component is a function that returns JSX. Props are its parameters.
 
-How to see it yourself: Ctrl+U shows the HTML that came from the server. DevTools (F12) → Network shows the request and its status code.
+```tsx
+interface PageTitleProps {
+  title: string;
+  description: string;
+}
+
+export function PageTitle({ title, description }: PageTitleProps) { ... }
+
+<PageTitle title="Students" description="Manage student records" />
+```
+
+- The **function name** is for developers (`StudentsPage`). **Prop values and JSX text** are what users see (`"Students"`).
+- Quotes are for fixed text. Curly braces `{ }` are for JavaScript values: `href={item.href}`, not `href="item.href"`.
+- An attribute (`href`, `aria-current`, `className`) is its own `name={value}`. A class name is a word **inside** the `className` string.
+
+### Lists: data + `.map()` + `key`
+
+Keep what's **different** in an array, and write what's **the same** once. Copy-pasted code copies its mistakes too (`roounded` × 3).
+
+```tsx
+{
+  navItems.map((item) => (
+    <Link key={item.href} href={item.href}>
+      {item.label}
+    </Link>
+  ));
+}
+```
+
+`key` must be unique for each item (here the `href`). Don't use the array index.
+
+### Server vs Client Components
+
+|                                          | Server Component (default) | Client Component (`"use client"`)                 |
+| ---------------------------------------- | -------------------------- | ------------------------------------------------- |
+| Runs                                     | On the server only         | On the server first, then **also in the browser** |
+| JavaScript sent to the browser           | None                       | Yes                                               |
+| Can react to clicks, typing, URL changes | No                         | Yes                                               |
+
+**Rule:** does this part need to change on screen **after** the page has loaded, because of something the user does? Yes → Client. No → Server.
+Keep Client Components **small** (`NavLinks` and `MobileNav`, not the whole `Sidebar` or `Header`), because every Client Component adds JavaScript the browser has to download and run.
+
+"Different for each user" (like the logged-in name) is still Server. Only "changes after loading" needs Client.
+
+### `useState`
+
+```tsx
+const [isOpen, setIsOpen] = useState(false);
+<button onClick={() => setIsOpen(true)}>☰</button>;
+{
+  isOpen && <div>menu</div>;
+}
+```
+
+Tap → `onClick` runs → `setIsOpen(true)` stores the new value → React **re-runs** the component → `isOpen && ...` is now true → the menu shows.
+
+- Never change state directly. Always use the setter.
+- `onClick={() => setIsOpen(true)}` ✅ vs `onClick={setIsOpen(true)}` ❌ (runs while drawing and causes "Too many re-renders").
+
+### Arrow functions: two forms
+
+```js
+(n) => n * 2; // short form: returns automatically
+(n) => {
+  return n * 2;
+}; // long form: you MUST write return
+```
+
+With the long form, forgetting `return` makes the JSX disappear, **without any error message**.
+
+### Responsive design
+
+Tailwind is mobile-first. Classes without a prefix apply to all screens. `md:` applies from 768px **and up**.
+`hidden md:block` means hidden on phones and shown on tablets and laptops. `md:hidden` is the opposite.
+
+### Accessibility
+
+- `aria-current="page"` tells screen readers which link is the current page. It's the screen-reader version of the grey highlight.
+- `aria-label="Open menu"` gives an icon-only button (☰) a name that can be read aloud.
+- `<nav>`, `<header>` and `<aside>` describe what each part of the page is.
+
+None of these change what sighted users see. Check them in DevTools → Elements, or with Windows Narrator (Ctrl+Win+Enter).
+
+### The three code-checking tools
+
+| Tool       | Question it answers                                                          | Command                                   |
+| ---------- | ---------------------------------------------------------------------------- | ----------------------------------------- |
+| TypeScript | Are the types right? (`NavItems` doesn't exist)                              | `npx tsc --noEmit`                        |
+| ESLint     | Is this likely a bug or a bad practice? (`'Link' is defined but never used`) | `npm run lint`                            |
+| Prettier   | Is the formatting consistent?                                                | `npm run format` / `npm run format:check` |
+
+`npm run dev` does **not** stop for type errors, so a page that works in the browser can still fail `npm run build`. And none of the tools can tell whether the code does what you **meant**. Only testing in the browser shows that.
 
 ### Git basics
 
 ```
-working folder ──git add──→ staging area ──git commit──→ history
+working folder ──git add──→ staging area ──git commit──→ history (laptop) ──git push──→ GitHub
 ```
 
-| Command | What it does |
-|---|---|
-| `git init -b main` | Creates a new repository with its first branch named `main` |
-| `git status` | Shows what has changed (red = not staged, green = staged) |
-| `git add .` | Stages all changes in this folder, except ignored files |
-| `git commit -m "..."` | Saves a snapshot with a message |
-| `git log --oneline` | Lists commits, one per line |
-| `git check-ignore -v <file>` | Shows which `.gitignore` rule ignores a file |
-| `git remote add origin <url>` | Saves the GitHub URL under the name `origin` |
-| `git push -u origin main` | Uploads `main` to GitHub and remembers the link (after this, just `git push`) |
+| Command                        | What it does                                                                     |
+| ------------------------------ | -------------------------------------------------------------------------------- |
+| `git status`                   | What changed. Green = staged (goes into the next commit), red = not staged       |
+| `git add .`                    | Stages everything except ignored files                                           |
+| `git commit -m "..."`          | Saves **only what's staged**                                                     |
+| `git push`                     | Uploads commits. `[ahead 1]` in `git status -sb` means 1 commit isn't pushed yet |
+| `git switch -c feature/x`      | Creates a branch and moves to it                                                 |
+| `git push -u origin feature/x` | Pushes a new branch for the first time                                           |
+| `git mv` / `git rm`            | Moves or deletes a file and stages the change                                    |
 
-Good commit messages say what changed, in the imperative: "Add student list", not "added stuff".
+- Each commit should be one logical change, with a message in the imperative: "Add Sidebar", not "added stuff".
+- Before committing, read the green list in `git status`. That's exactly what goes in.
+- Never rewrite commits that have already been pushed. Fix with a new commit instead.
+- Identity (`user.name` and `user.email`) is a signature on commits. Logging in to GitHub is separate.
+- History lives in the hidden `.git` folder.
 
-**Identity vs login:** `user.name` and `user.email` are only a signature stamped on commits. Logging in to GitHub (to push) is separate. My identity is set in the **global** config (`~/.gitconfig`), so it applies to every repo on this laptop. A **local** setting in `.git/config` would override it for one repo.
+### Debugging lessons
 
-**Where history lives:** in the hidden `.git` folder. Deleting it deletes all history. `git commit` saves on the laptop only; `git push` copies the commits to GitHub.
-
-**The daily loop:** `git status` → `git add .` → `git commit -m "..."` → `git push`
-
-### Debugging lesson: read the error first
-
-`create-next-app` refused to run because the folder wasn't empty (`CLAUDE.md` was in it). The error message named the exact file. **Root cause:** the tool protects existing files. **Fix:** move the file out, run the tool, move it back.
+| Error or symptom                                                                | Root cause                                             | Lesson                                                                                             |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| "The default export is not a React Component"                                   | The file was empty or unsaved when Next.js compiled it | Save and refresh before investigating. Ask "what did I change last?"                               |
+| "Module not found: Can't resolve '@/components/layout/Sidebar'"                 | The file was named `sidebar.tsx`                       | File names are case-sensitive (and Vercel runs on Linux). Name the file exactly like the component |
+| `/students` crashed with a 500 error, and lint said "'Greeting' is not defined" | Example code was pasted into the project               | Examples show a pattern. Don't paste them in                                                       |
+| `/courses` showed "Progress"                                                    | Content went into the wrong file                       | Test every page, and look at it, before committing                                                 |
+| The page worked but `tsc` said "Cannot find name 'NavItems'"                    | A typo in a type name                                  | The dev server ignores type errors. Run `npx tsc --noEmit`                                         |
+| `aria-current` was missing from the HTML                                        | It was written inside the `className` string           | An attribute is its own `name={value}`. Check in DevTools → Elements                               |
+| The sidebar disappeared after editing `.map()`                                  | A missing `);` and `}`                                 | Match every bracket. Click a bracket to see its partner                                            |
+| The mobile menu stayed open after navigating                                    | The layout keeps state, so `isOpen` stayed true        | Close it explicitly (event bubbling)                                                               |
 
 ---
 
 ## Still to practise
 
-- Explaining server rendering vs hydration in my own words
-- Server Components vs Client Components (`"use client"`), not covered yet
-- The folder-to-URL rule. I haven't answered the practice question yet: what URL does `src/app/courses/page.tsx` create?
-- Git commands from memory, without looking them up
-- Reading the DevTools Network tab
+- Keeping the component name and the visible text apart (`AssignmentsPage` vs `"Assignments"`)
+- Testing **every** page, and actually looking at it, before committing
+- Brackets in nested JSX (`.map()` with the long arrow form)
+- Explaining Server vs Client Components and `useState` in my own words, without notes
+- Staging only what belongs in a commit
+- Typing new code myself instead of pasting it
