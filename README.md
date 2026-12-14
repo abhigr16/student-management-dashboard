@@ -47,18 +47,22 @@ Open [http://localhost:3000](http://localhost:3000) in your browser. The page up
 
 ## Available scripts
 
-| Command         | What it does                                  |
-| --------------- | --------------------------------------------- |
-| `npm run dev`   | Starts the development server with hot reload |
-| `npm run build` | Creates an optimised production build         |
-| `npm run start` | Runs the production build                     |
-| `npm run lint`  | Checks the code with ESLint                   |
+| Command                | What it does                                  |
+| ---------------------- | --------------------------------------------- |
+| `npm run dev`          | Starts the development server with hot reload |
+| `npm run build`        | Creates an optimised production build         |
+| `npm run start`        | Runs the production build                     |
+| `npm run lint`         | Checks the code with ESLint                   |
+| `npm run format`       | Formats all files with Prettier               |
+| `npm run format:check` | Checks formatting without changing files      |
 
 ## Project structure
 
 ```
-src/app/       Pages, layouts and (later) API routes, using the App Router
-public/        Static files served as-is (images, icons)
+src/app/                  Pages, layouts and (later) API routes, using the App Router
+src/app/(dashboard)/      Dashboard pages that share the sidebar and header layout
+src/components/           Reusable components (PageTitle)
+src/components/layout/    Sidebar, NavLinks, Header, MobileNav
 ```
 
 ## Documentation
