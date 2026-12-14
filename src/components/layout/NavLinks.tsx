@@ -20,19 +20,21 @@ export function NavLinks() {
 
   return (
     <nav className="flex flex-col gap-1">
-      {navItems.map((item) => (
-        <Link
-          key={item.href}
-          href={item.href}
-          className={`rounded px-3 py-2 ${
-            pathname === item.href
-              ? "bg-zinc-700 font-semibold"
-              : "hover:bg-zinc-800"
-          }`}
-        >
-          {item.label}
-        </Link>
-      ))}
+      {navItems.map((item) => {
+        const isActive = pathname === item.href;
+        return (
+          <Link
+            key={item.href}
+            href={item.href}
+            aria-current={isActive ? "page" : undefined}
+            className={`rounded px-3 py-2 ${
+              isActive ? "bg-zinc-700 font-semibold" : "hover:bg-zinc-800"
+            }`}
+          >
+            {item.label}
+          </Link>
+        );
+      })}
     </nav>
   );
 }
