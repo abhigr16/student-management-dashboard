@@ -63,6 +63,9 @@ src/app/                  Pages, layouts and (later) API routes, using the App R
 src/app/(dashboard)/      Dashboard pages that share the sidebar and header layout
 src/components/           Reusable components (PageTitle)
 src/components/layout/    Sidebar, NavLinks, Header, MobileNav
+src/components/students/  Student list components (StudentsTable)
+src/types/                Shared TypeScript types (Student)
+src/data/                 Sample data used until the database is added
 ```
 
 ## Documentation

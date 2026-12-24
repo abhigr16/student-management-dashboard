@@ -14,29 +14,35 @@ What I've learned while building the Student Management Dashboard.
 
 ### Next.js and React
 
-| Topic                                                     | Level      | Where it came up                                           |
-| --------------------------------------------------------- | ---------- | ---------------------------------------------------------- |
-| What Next.js, React, TypeScript and Tailwind each do      | Introduced | Project setup                                              |
-| App Router: folders become URLs                           | Practised  | Placeholder pages; working out the dashboard link's `href` |
-| Route groups: `(folder)` is left out of the URL           | Introduced | The `(dashboard)` group                                    |
-| Layouts and `children` (nested layouts)                   | Practised  | Dashboard layout; adding the Header column                 |
-| Components and JSX: a component returns one outer element | Practised  | Pages, `PageTitle`, `Sidebar`, `Header`                    |
-| Props, typed with a TypeScript `interface`                | Practised  | `PageTitle`, `NavItem`                                     |
-| Named vs default exports                                  | Introduced | `PageTitle` (named) vs pages (default)                     |
-| Arrays of objects, `.map()` and `key`                     | Practised  | Sidebar links, then `NavLinks`                             |
-| `<Link>` vs `<a>` (client-side navigation)                | Introduced | Network tab experiment                                     |
-| Server vs Client Components, `"use client"`               | Introduced | `NavLinks`, `MobileNav`                                    |
-| Hooks: `usePathname`                                      | Introduced | Active link highlight                                      |
-| Hooks: `useState` (event → setter → re-run → new screen)  | Introduced | Mobile menu                                                |
-| Event handlers: `onClick={() => ...}`                     | Introduced | Mobile menu buttons                                        |
-| Ternary `? :`                                             | Practised  | `className` and `aria-current` in `NavLinks`               |
-| Conditional rendering with `&&`                           | Introduced | Showing the mobile menu                                    |
-| Template strings: `` `text ${value}` ``                   | Introduced | `NavLinks` `className`                                     |
-| Arrow functions: short form vs long form with `return`    | Introduced | `NavLinks` practice exercise                               |
-| Event bubbling                                            | Introduced | Closing the menu when a link is tapped                     |
-| Metadata and title templates                              | Introduced | Page titles                                                |
-| `package.json` scripts, dependencies vs devDependencies   | Introduced | Setup, adding Prettier                                     |
-| Request flow, server rendering and hydration              | Introduced | Opening localhost:3000                                     |
+| Topic                                                          | Level      | Where it came up                                           |
+| -------------------------------------------------------------- | ---------- | ---------------------------------------------------------- |
+| What Next.js, React, TypeScript and Tailwind each do           | Introduced | Project setup                                              |
+| App Router: folders become URLs                                | Practised  | Placeholder pages; working out the dashboard link's `href` |
+| Route groups: `(folder)` is left out of the URL                | Introduced | The `(dashboard)` group                                    |
+| Layouts and `children` (nested layouts)                        | Practised  | Dashboard layout; adding the Header column                 |
+| Components and JSX: a component returns one outer element      | Practised  | Pages, `PageTitle`, `Sidebar`, `Header`                    |
+| Props, typed with a TypeScript `interface`                     | Practised  | `PageTitle`, `NavItem`                                     |
+| Named vs default exports                                       | Introduced | `PageTitle` (named) vs pages (default)                     |
+| Arrays of objects, `.map()` and `key`                          | Practised  | Sidebar links, then `NavLinks`                             |
+| `<Link>` vs `<a>` (client-side navigation)                     | Introduced | Network tab experiment                                     |
+| Server vs Client Components, `"use client"`                    | Introduced | `NavLinks`, `MobileNav`                                    |
+| Hooks: `usePathname`                                           | Introduced | Active link highlight                                      |
+| Hooks: `useState` (event → setter → re-run → new screen)       | Introduced | Mobile menu                                                |
+| Event handlers: `onClick={() => ...}`                          | Introduced | Mobile menu buttons                                        |
+| Ternary `? :`                                                  | Practised  | `className` and `aria-current` in `NavLinks`               |
+| Conditional rendering with `&&`                                | Introduced | Showing the mobile menu                                    |
+| Template strings: `` `text ${value}` ``                        | Introduced | `NavLinks` `className`                                     |
+| Arrow functions: short form vs long form with `return`         | Introduced | `NavLinks` practice exercise                               |
+| Event bubbling                                                 | Introduced | Closing the menu when a link is tapped                     |
+| Metadata and title templates                                   | Introduced | Page titles                                                |
+| `package.json` scripts, dependencies vs devDependencies        | Introduced | Setup, adding Prettier                                     |
+| Request flow, server rendering and hydration                   | Introduced | Opening localhost:3000                                     |
+| Union types (`"active" \| "inactive" \| "graduated"`)          | Introduced | `StudentStatus`                                            |
+| `Record<Key, Value>` and object lookup (`obj[key]`)            | Introduced | `statusStyles` in `StudentsTable`                          |
+| Shared types and data in their own folders (`types/`, `data/`) | Introduced | Student list                                               |
+| Passing data from a Server page to a component as a prop       | Introduced | `StudentsPage` → `StudentsTable`                           |
+| Fragments `<> </>`                                             | Introduced | `StudentsPage`                                             |
+| HTML tables (`thead`, `tbody`, `tr`, `th`, `td`, `scope`)      | Introduced | `StudentsTable`                                            |
 
 ### Styling and accessibility
 
@@ -215,6 +221,63 @@ working folder ──git add──→ staging area ──git commit──→ his
 | `aria-current` was missing from the HTML                                        | It was written inside the `className` string           | An attribute is its own `name={value}`. Check in DevTools → Elements                               |
 | The sidebar disappeared after editing `.map()`                                  | A missing `);` and `}`                                 | Match every bracket. Click a bracket to see its partner                                            |
 | The mobile menu stayed open after navigating                                    | The layout keeps state, so `isOpen` stayed true        | Close it explicitly (event bubbling)                                                               |
+
+---
+
+## Code walkthroughs
+
+What each file does, how they connect, and why it's built that way. Claude writes the code for a feature; I read it, answer the understanding questions, and record it here.
+
+### Build step 2a: Students table (2026-12-24)
+
+**How the files connect:**
+
+```
+src/types/student.ts            WHAT a student looks like (the shape, no data)
+        │  imported by
+        ▼
+src/data/students.ts            THE sample students (12 objects of type Student[])
+        │  imported by
+        ▼
+src/app/(dashboard)/students/page.tsx    Server page: gets the data…
+        │  passes it as the "students" prop
+        ▼
+src/components/students/StudentsTable.tsx   …and the table only DISPLAYS what it's given
+```
+
+**Why it's split this way:**
+
+- **The type is separate** because the data, the table and (in step 3) the database code all need it. One shared definition means one place to change.
+- **The data is separate** so it can be replaced. In step 3, only the page changes: it will fetch from the database instead of importing `@/data/students`. `StudentsTable` won't change at all, because it doesn't know or care where the data came from.
+- **The page fetches, the component displays.** This "container and presentational" split is a very common React pattern.
+- **Component folders by feature:** `components/layout/` holds the app frame; `components/students/` holds everything for students. Later: `components/courses/` and so on.
+
+**`src/types/student.ts`**
+
+- `type StudentStatus = "active" | "inactive" | "graduated"`: a union type. `status` can only be one of these three exact strings.
+- `interface Student`: the shape of one student. `year: number` means a text value like `"second"` is a type error.
+
+**`src/data/students.ts`**
+
+- `students: Student[]`: TypeScript checks every object against the `Student` shape. A missing field or a typo like `status: "actve"` is underlined in red.
+- Fictional names and `example.com` emails. Never put real people's data in sample files in a public repo.
+
+**`src/components/students/StudentsTable.tsx`**
+
+| Code                                                      | Why                                                                                                                                      |
+| --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `interface StudentsTableProps { students: Student[] }`    | The component receives the list as a prop                                                                                                |
+| `Record<StudentStatus, string>`                           | An object with **exactly** one entry per status. If a fourth status is added to the union, TypeScript errors here until it gets a colour |
+| `statusStyles[student.status]`                            | Object lookup: for `"active"` it gives `"bg-green-100 text-green-800"`. Cleaner than a chain of `? :`                                    |
+| `overflow-x-auto` (wrapper) + `whitespace-nowrap` (table) | On phones the text doesn't wrap; the table scrolls sideways instead                                                                      |
+| `scope="col"` on `<th>`                                   | Tells screen readers that this header cell labels a column                                                                               |
+| `key={student.id}`                                        | The id is unique and never changes, so it's the right key                                                                                |
+| `capitalize`                                              | Shows `active` as "Active" without changing the data                                                                                     |
+
+**`src/app/(dashboard)/students/page.tsx`**
+
+- `<> … </>` is a Fragment: it satisfies "return one outer element" without adding a `<div>` to the HTML.
+- It's still a Server Component, so the 12 students are rendered to HTML on the server and no data-handling JavaScript is sent to the browser.
 
 ---
 

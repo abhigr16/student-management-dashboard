@@ -6,13 +6,13 @@ Newest entries go at the top.
 
 ## Current status
 
-- **Phase:** Build step 1 (App shell) complete on branch `feature/app-shell`. It's waiting for a pull request review and merge into `main`.
-- **Next task:** Build step 2, the student list with sample data (a table, then search and filter)
+- **Phase:** Build step 2 (Student list) in progress on branch `feature/student-list`. 2a (the table with sample data) is done; 2b (search) is next.
+- **Working style (from 2026-12-24):** Claude builds one sub-feature at a time, explains it, records it in `LEARNING.md` → Code walkthroughs, and checks understanding before moving on. I run the Git commands.
 
 ### Build order (agreed)
 
-1. **App shell:** layout, sidebar, header, mobile menu ✅
-2. Student list with sample data: table, search, filter
+1. **App shell:** layout, sidebar, header, mobile menu ✅ (PR #1, merged 2026-12-14)
+2. Student list with sample data: table ✅, search, filter
 3. Database and the first API: PostgreSQL and `/api/students`
 4. Add, edit and delete students
 5. Courses and enrollments
@@ -20,6 +20,18 @@ Newest entries go at the top.
 7. Assignments and progress
 8. Dashboard stats
 9. Deploy to Vercel
+10. A standout feature (see below)
+
+### Standout feature ideas (to choose after step 9)
+
+Build the basics first: each of these needs real data (step 3) and logins (step 6).
+
+| Idea                                     | What it does                                                                                                                              | Why it stands out                                                  |
+| ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| **At-risk student alerts** (recommended) | Flags students whose attendance, marks or missed assignments suggest they're falling behind, with a plain-English summary for the teacher | Uses a data science background; solves a real problem schools have |
+| Natural-language search                  | Type "2nd-year BCA students who missed 2+ assignments" instead of using filters                                                           | A modern AI-style feature people try straight away                 |
+| AI feedback drafts                       | Suggests feedback on a submitted assignment, which the teacher edits before sending                                                       | Shows careful AI use: a human stays in control                     |
+| Command palette (Ctrl+K)                 | Jump to any student, course or page from the keyboard                                                                                     | A polished touch seen in modern SaaS tools                         |
 
 ---
 
